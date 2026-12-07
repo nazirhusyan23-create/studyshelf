@@ -38,3 +38,6 @@ From then on, every `git push` redeploys. Books uploaded in `/admin` appear on t
 - Supabase's free plan limits each file to 50 MB. Compress larger PDFs, or upgrade.
 - Book page URLs look like `/books/fbise/9/mathematics`, and `/sitemap.xml` is generated automatically for Google.
 - Only upload books you have the right to share.
+
+## Ads (Google AdSense)
+The AdSense tag, `public/ads.txt` and the verification meta tag are already in the project. Banner slots show nothing until you add one more Vercel variable after you create a display ad unit in AdSense: `NEXT_PUBLIC_AD_SLOT` = the unit's numeric slot ID. For the Google full-screen ads between pages, turn on Auto ads > Vignette in the AdSense dashboard.
