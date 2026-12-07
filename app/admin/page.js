@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
 
 const slug = (s) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const empty = { board: 'fbise', grade: '', subject: '', publisher: 'National Book Foundation (NBF)', session: '', description: '', chapters: '' };
+const empty = { board: 'fbise', grade: '', subject: '', publisher: 'National Book Foundation (NBF)', session: '', description: '', chapters: '', tags: '' };
 
 export default function Admin() {
   const [user, setUser] = useState(null);
@@ -52,7 +52,8 @@ export default function Admin() {
       const { error } = await supabase.from('books').upsert({
         board, grade, subject, pdf_url, cover_url,
         title: `Class ${grade} ${subject}`,
-        publisher: f.publisher, session: f.session, description: f.description,
+        publisher: f.publisher, session: f.session, description: f.description, tags: f.tags,
+        file_size: pdf ? pdf.size : existing?.file_size || null,
         chapters: f.chapters.split('\n').map((c) => c.trim()).filter(Boolean),
       }, { onConflict: 'board,grade,subject' });
       if (error) throw error;
@@ -96,6 +97,7 @@ export default function Admin() {
         </div>
         <label>Description<textarea rows="4" value={f.description} onChange={set('description')} /></label>
         <label>Chapters (one per line)<textarea rows="6" value={f.chapters} onChange={set('chapters')} /></label>
+        <label>Tags (comma separated)<input value={f.tags} onChange={set('tags')} placeholder="9th class math book, fbise, nbf" /></label>
         <label>Book PDF<input type="file" accept="application/pdf" onChange={(e) => setPdf(e.target.files[0])} /></label>
         <label>Cover image (optional)<input type="file" accept="image/*" onChange={(e) => setCover(e.target.files[0])} /></label>
         <button className="btn" disabled={busy}>{busy ? 'Saving…' : 'Save book'}</button>

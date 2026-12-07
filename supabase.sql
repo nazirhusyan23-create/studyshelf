@@ -9,6 +9,8 @@ create table books (
   session text,                   -- e.g. 2026-2027
   description text,
   chapters text[] default '{}',
+  tags text,
+  file_size bigint,
   cover_url text,
   pdf_url text not null,
   created_at timestamptz default now(),

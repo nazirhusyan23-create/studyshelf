@@ -8,21 +8,34 @@ const site = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata = {
   metadataBase: new URL(site),
-  title: { default: 'Bookshelf | Free school textbooks', template: '%s | Bookshelf' },
-  description: 'Read or download school textbooks as PDF, free, for every board and class.',
+  title: { default: 'Bookshelf | Free school textbooks PDF', template: '%s | Bookshelf' },
+  description: 'Download free school textbooks as PDF for every board and class.',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`}>
       <body>
-        <header className="bar">
+        <div className="topbar"><span>Free textbooks for every student</span></div>
+        <header className="head">
           <Link href="/" className="logo">Bookshelf</Link>
-          <nav><Link href="/">All books</Link></nav>
+          <form action="/" className="search" role="search">
+            <input name="q" placeholder="Search books, e.g. mathematics" aria-label="Search books" />
+            <button>Search</button>
+          </form>
         </header>
+        <nav className="cats" aria-label="Classes">
+          <Link href="/">Home</Link>
+          {[9, 10, 11, 12].map((g) => <Link key={g} href={`/?grade=${g}`}>Class {g} Books</Link>)}
+        </nav>
         <main>{children}</main>
         <footer className="foot">
-          Books are shared for free educational use. Rights remain with their publishers.
+          <div className="fwrap">
+            <div><strong>Bookshelf</strong><p>A free library of school textbooks for students and teachers.</p></div>
+            <div><strong>Browse</strong>{[9, 10, 11, 12].map((g) => <Link key={g} href={`/?grade=${g}`}>Class {g}</Link>)}</div>
+            <div><strong>Copyright</strong><p>Shared for educational use only. If you own a book here and want it removed, contact us and it will be taken down.</p></div>
+          </div>
+          <p className="copy">© {new Date().getFullYear()} Bookshelf. All rights reserved.</p>
         </footer>
       </body>
     </html>
