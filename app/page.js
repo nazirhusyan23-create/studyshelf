@@ -8,8 +8,10 @@ export default async function Home({ searchParams }) {
   let q = supabase.from('books').select('*').order('grade').order('subject');
   if (grade) q = q.eq('grade', grade);
   if (board) q = q.eq('board', board);
-  const { data: books = [] } = await q;
-  const { data: all = [] } = await supabase.from('books').select('board,grade');
+  const { data } = await q;
+  const books = data || [];
+  const { data: allRows } = await supabase.from('books').select('board,grade');
+  const all = allRows || [];
   const grades = [...new Set(all.map((b) => b.grade))].sort((a, b) => a - b);
   const boards = [...new Set(all.map((b) => b.board))];
   const href = (g, b) => `/?${new URLSearchParams({ ...(g && { grade: g }), ...(b && { board: b }) })}`;
