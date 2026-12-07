@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase';
+import ArticleAdmin from '@/components/ArticleAdmin';
 
 const slug = (s) => s.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const empty = { title: '', category: '', publisher: '', session: '', description: '', chapters: '', tags: '' };
@@ -14,6 +15,7 @@ export default function Admin() {
   const [books, setBooks] = useState([]);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [tab, setTab] = useState('books');
 
   const load = async () => {
     const { data } = await supabase.from('books').select('*').order('created_at', { ascending: false });
@@ -90,6 +92,12 @@ export default function Admin() {
 
   return (
     <div className="wrap narrow">
+      <p className="tabs">
+        <button className={tab === 'books' ? 'on' : ''} onClick={() => setTab('books')}>Books</button>
+        <button className={tab === 'articles' ? 'on' : ''} onClick={() => setTab('articles')}>Articles and papers</button>
+        <button className="link" onClick={() => supabase.auth.signOut()}>Sign out</button>
+      </p>
+      {tab === 'articles' ? <ArticleAdmin /> : <>
       <h1>Upload a book</h1>
       <form onSubmit={save} className="form">
         <label>Book title<input value={f.title} onChange={set('title')} required placeholder="9th Class Math Text Book Federal Board" /></label>
@@ -117,7 +125,7 @@ export default function Admin() {
           </li>
         ))}
       </ul>
-      <button className="link" onClick={() => supabase.auth.signOut()}>Sign out</button>
+      </>}
     </div>
   );
 }

@@ -78,3 +78,12 @@ a{color:inherit}
  .wrap{padding-bottom:90px}
 }
 @media(prefers-reduced-motion:reduce){.bcard{transition:none}}
+.prose h1{font-size:1.8rem}.prose h2{font-size:1.2rem;margin-top:1.4em}.prose p{max-width:68ch}
+.paper{line-height:1.8}.paper h2{font-size:1.25rem;margin-top:1.4em}.paper h3{font-size:1.1rem}
+.paper ol,.paper ul{padding-left:1.4em}.paper li{margin-bottom:.7em}.paper .marks{float:right;color:var(--mute);font-weight:600}
+.paper .katex-display{overflow-x:auto;overflow-y:hidden}
+.alist{display:grid;gap:14px}.alist h2{font-size:1.2rem;margin:.4em 0}.alist h2 a{text-decoration:none}.alist p{margin:0 0 6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filters a{padding:5px 14px;border:1px solid var(--line);border-radius:99px;background:#fff;text-decoration:none}
+.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tabs button{font:inherit;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}.tabs .link{border:0;background:none}
+.form select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:#fff}
+@media print{.topbar,.head,.cats,.foot,.adbox,.noprint,.sticky{display:none!important}body{background:#fff}.panel{border:0;box-shadow:none;padding:0}}

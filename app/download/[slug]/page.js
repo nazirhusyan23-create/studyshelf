@@ -8,15 +8,16 @@ export const revalidate = 60;
 export const metadata = { robots: { index: false } };
 
 export default async function Download({ params }) {
-  const { data: b } = await supabase.from('books').select('*').eq('slug', params.slug).maybeSingle();
+  const col = /^[0-9a-f-]{36}$/.test(params.slug) ? 'id' : 'slug';
+  const { data: b } = await supabase.from('books').select('*').eq(col, params.slug).maybeSingle();
   if (!b) notFound();
   return (
     <div className="wrap narrow center">
       <Ad />
       <h1 className="h1">{b.title}</h1>
       <p className="muted">PDF{b.file_size ? ` · ${mb(b.file_size)}` : ''}</p>
-      <DownloadWait href={`${b.pdf_url}?download=${b.slug}.pdf`} />
-      <p><Link href={`/books/${b.slug}`} className="more">Back to the book page</Link></p>
+      <DownloadWait href={`${b.pdf_url}?download=${b.slug || b.id}.pdf`} />
+      <p><Link href={`/books/${b.slug || b.id}`} className="more">Back to the book page</Link></p>
       <Ad />
     </div>
   );

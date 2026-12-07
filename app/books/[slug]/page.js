@@ -2,12 +2,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import BookCard from '@/components/BookCard';
 import Ad from '@/components/Ad';
-import { supabase, catLink, mb } from '@/lib/supabase';
+import JsonLd from '@/components/JsonLd';
+import { supabase, catLink, mb, SITE, SITE_NAME } from '@/lib/supabase';
 
 export const revalidate = 60;
 
 async function getBook(slug) {
-  const { data } = await supabase.from('books').select('*').eq('slug', slug).maybeSingle();
+  const col = /^[0-9a-f-]{36}$/.test(slug) ? 'id' : 'slug';
+  const { data } = await supabase.from('books').select('*').eq(col, slug).maybeSingle();
   return data;
 }
 
@@ -16,7 +18,7 @@ export async function generateMetadata({ params }) {
   if (!b) return {};
   const title = `${b.title} PDF`;
   const description = b.description?.slice(0, 160) || `Download ${b.title} in PDF for free.`;
-  return { title, description, keywords: b.tags, openGraph: { title, description, images: b.cover_url ? [b.cover_url] : [] } };
+  return { title, description, keywords: b.tags, alternates: { canonical: `/books/${params.slug}` }, openGraph: { title, description, images: b.cover_url ? [b.cover_url] : [] } };
 }
 
 export default async function BookPage({ params }) {
@@ -26,12 +28,13 @@ export default async function BookPage({ params }) {
   if (b.category) rq = rq.eq('category', b.category);
   const { data: rel } = await rq;
   const related = rel || [];
-  const dl = `/download/${b.slug}`;
+  const dl = `/download/${b.slug || b.id}`;
   const site = process.env.NEXT_PUBLIC_SITE_URL || '';
   const share = encodeURIComponent(`${b.title} ${site}/books/${b.slug}`);
 
   return (
     <div className="wrap">
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Book', name: b.title, description: b.description || undefined, image: b.cover_url || undefined, author: b.publisher ? { '@type': 'Organization', name: b.publisher } : undefined, datePublished: b.created_at, inLanguage: 'en', url: `${SITE}/books/${b.slug || b.id}`, publisher: { '@type': 'Organization', name: SITE_NAME } }} />
       <p className="crumb"><Link href="/">Home</Link> / {b.category && <><Link href={catLink(b.category)}>{b.category}</Link> / </>}{b.title}</p>
       <Ad />
       <section className="panel info">

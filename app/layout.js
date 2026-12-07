@@ -1,3 +1,4 @@
+import 'katex/dist/katex.min.css';
 import './globals.css';
 import Link from 'next/link';
 import { Bricolage_Grotesque, Source_Sans_3 } from 'next/font/google';
@@ -12,7 +13,8 @@ export const revalidate = 60;
 export const metadata = {
   metadataBase: new URL(site),
   title: { default: 'Bookshelf | Free books PDF', template: '%s | Bookshelf' },
-  description: 'Download free books as PDF for every class and subject.',
+  description: 'Download free books as PDF for every class and subject, plus study articles and solved exam papers.',
+  alternates: { canonical: '/' },
   other: { 'google-adsense-account': ADSENSE_CLIENT },
 };
 
@@ -35,6 +37,7 @@ export default async function RootLayout({ children }) {
         </header>
         <nav className="cats" aria-label="Categories">
           <Link href="/">Home</Link>
+          <Link href="/articles">Articles</Link>
           {cats.map((c) => <Link key={c} href={catLink(c)}>{c}</Link>)}
         </nav>
         <main>{children}</main>
@@ -42,7 +45,7 @@ export default async function RootLayout({ children }) {
           <div className="fwrap">
             <div><strong>Bookshelf</strong><p>A free library of books for students and teachers.</p></div>
             <div><strong>Categories</strong>{cats.slice(0, 6).map((c) => <Link key={c} href={catLink(c)}>{c}</Link>)}</div>
-            <div><strong>Copyright</strong><p>Shared for educational use only. If you own a book here and want it removed, contact us and it will be taken down.</p></div>
+            <div><strong>Information</strong><Link href="/about-us">About Us</Link><Link href="/contact-us">Contact Us</Link><Link href="/privacy-policy">Privacy Policy</Link><Link href="/terms-and-conditions">Terms and Conditions</Link><Link href="/disclaimer">Disclaimer and Copyright</Link></div>
           </div>
           <p className="copy">© {new Date().getFullYear()} Bookshelf. All rights reserved.</p>
         </footer>
