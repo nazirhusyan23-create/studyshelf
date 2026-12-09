@@ -132,3 +132,5 @@ a{color:inherit}
 }
 @media print{.ahero,.progress{display:none!important}.onlyprint{display:block}.awrap{display:block;padding:0}.paper h2{background:none;border-left:0;padding:0}.paper p.q,.paper p.sol{background:none;border:0;padding:0}}
 @media(prefers-reduced-motion:reduce){.acard,.progress{transition:none}}
+.chart{margin:1.2em 0;background:#f8faff;border:1px solid var(--line);border-radius:12px;padding:10px 8px}
+.chart svg{display:block;width:100%;height:auto}
