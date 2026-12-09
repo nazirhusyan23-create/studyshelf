@@ -4,7 +4,10 @@ import Icon from '@/components/Icon';
 import { supabase, fdate } from '@/lib/supabase';
 
 export const revalidate = 60;
-export const metadata = { title: 'Articles, Study Tips and Exam Papers', description: 'Original study articles, solved exercises and exam papers for students.', alternates: { canonical: '/articles' } };
+export async function generateMetadata({ searchParams }) {
+  const filtered = Boolean(searchParams?.kind || searchParams?.q);
+  return { title: 'Study Articles, Solved Exercises & Exam Preparation', description: 'Read original study articles, step-by-step solved exercises and exam preparation guides for students.', alternates: { canonical: '/articles' }, robots: filtered ? { index: false, follow: true } : { index: true, follow: true } };
+}
 
 const iconFor = (a) => (/math/i.test(`${a.category} ${a.title}`) ? 'calc' : a.kind === 'paper' ? 'paper' : 'file');
 

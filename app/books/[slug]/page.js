@@ -18,7 +18,7 @@ export async function generateMetadata({ params }) {
   if (!b) return {};
   const title = `${b.title} PDF`;
   const description = b.description?.slice(0, 160) || `Download ${b.title} in PDF for free.`;
-  return { title, description, keywords: b.tags, alternates: { canonical: `/books/${params.slug}` }, openGraph: { title, description, images: b.cover_url ? [b.cover_url] : [] } };
+  return { title, description, keywords: b.tags ? String(b.tags).split(',').map((x) => x.trim()).filter(Boolean) : undefined, alternates: { canonical: `/books/${b.slug || b.id}` }, openGraph: { type: 'book', title, description, url: `/books/${b.slug || b.id}`, siteName: SITE_NAME, images: b.cover_url ? [{ url: b.cover_url, alt: `${b.title} cover` }] : [] }, twitter: { card: 'summary_large_image', title, description, images: b.cover_url ? [b.cover_url] : [] } };
 }
 
 export default async function BookPage({ params }) {
@@ -29,12 +29,12 @@ export default async function BookPage({ params }) {
   const { data: rel } = await rq;
   const related = rel || [];
   const dl = `/download/${b.slug || b.id}`;
-  const site = process.env.NEXT_PUBLIC_SITE_URL || '';
-  const share = encodeURIComponent(`${b.title} ${site}/books/${b.slug}`);
+  const share = encodeURIComponent(`${b.title} ${SITE}/books/${b.slug || b.id}`);
 
   return (
     <div className="wrap">
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Book', name: b.title, description: b.description || undefined, image: b.cover_url || undefined, author: b.publisher ? { '@type': 'Organization', name: b.publisher } : undefined, datePublished: b.created_at, inLanguage: 'en', url: `${SITE}/books/${b.slug || b.id}`, publisher: { '@type': 'Organization', name: SITE_NAME } }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, ...(b.category ? [{ '@type': 'ListItem', position: 2, name: b.category, item: `${SITE}${catLink(b.category)}` }] : []), { '@type': 'ListItem', position: b.category ? 3 : 2, name: b.title, item: `${SITE}/books/${b.slug || b.id}` }] }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Book', name: b.title, description: b.description || undefined, image: b.cover_url || undefined, datePublished: b.created_at, inLanguage: 'en', url: `${SITE}/books/${b.slug || b.id}`, publisher: b.publisher ? { '@type': 'Organization', name: b.publisher } : { '@type': 'Organization', name: SITE_NAME, url: SITE } }} />
       <p className="crumb"><Link href="/">Home</Link> / {b.category && <><Link href={catLink(b.category)}>{b.category}</Link> / </>}{b.title}</p>
       <Ad />
       <section className="panel info">
@@ -44,7 +44,7 @@ export default async function BookPage({ params }) {
           <h1>{b.title}</h1>
           <dl className="facts">
             {b.category && <><dt>Category</dt><dd><Link href={catLink(b.category)}>{b.category}</Link></dd></>}
-            {b.publisher && <><dt>Author</dt><dd>{b.publisher}</dd></>}
+            {b.publisher && <><dt>Publisher</dt><dd>{b.publisher}</dd></>}
             {b.session && <><dt>Session</dt><dd>{b.session}</dd></>}
             <dt>Posted on</dt><dd>{new Date(b.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</dd>
           </dl>
@@ -63,7 +63,7 @@ export default async function BookPage({ params }) {
         {b.chapters?.length > 0 && <><h2 className="gap">Chapters</h2><ol className="chapters">{b.chapters.map((c, i) => <li key={i}>{c}</li>)}</ol></>}
         {b.tags && <><h2 className="gap">Tags</h2><p className="muted">{b.tags}</p></>}
         <h2 className="gap">Copyright policy</h2>
-        <p className="muted">This website is for educational purposes only and does not intend to infringe any copyright. If you own the copyright of this content and want it removed, please contact us and it will be removed promptly.</p>
+        <p className="muted">Third-party books and documents remain the property of their respective rights holders. StudyShelf only intends to host material it is authorised to distribute. If you believe this page contains material used without permission, please contact the website owner using the Contact Us page.</p>
       </section>
       <div className="sticky"><Link className="btn" href={dl}>Download PDF{b.file_size ? ` (${mb(b.file_size)})` : ''}</Link></div>
       {related.length > 0 && (

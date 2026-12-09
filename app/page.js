@@ -7,11 +7,16 @@ import { supabase, catLink, fdate } from '@/lib/supabase';
 
 export const revalidate = 60;
 
+export async function generateMetadata({ searchParams }) {
+  const filtered = Boolean(searchParams?.cat || searchParams?.q);
+  return { title: filtered ? 'Search Study Resources' : undefined, robots: filtered ? { index: false, follow: true } : { index: true, follow: true } };
+}
+
 const FEATURES = [
-  ['book', 'Free textbooks', 'Read online or download as PDF, no sign up.'],
-  ['calc', 'Solved exercises', 'Step-by-step solutions you can follow.'],
-  ['paper', 'Exam papers', 'Model papers and practice questions.'],
-  ['zap', 'Fast on every phone', 'Light pages that load quickly.'],
+  ['book', 'Study resources', 'Find textbook details and learning materials.'],
+  ['calc', 'Solved exercises', 'Follow clear, step-by-step explanations.'],
+  ['paper', 'Exam preparation', 'Explore practice material and exam guides.'],
+  ['zap', 'Mobile friendly', 'Read and learn on desktop, tablet or phone.'],
 ];
 
 export default async function Home({ searchParams }) {
@@ -47,11 +52,11 @@ export default async function Home({ searchParams }) {
         <div className="h2wrap">
           <div className="h2text">
             <span className="kind"><Icon name="cap" size={16} /> Free learning for every student</span>
-            <h1>Study smarter with free books and solved exercises</h1>
-            <p>Download textbooks, follow step-by-step solutions and practise with exam papers. Everything is free and works on any phone.</p>
+            <h1>Find study resources. Understand every step.</h1>
+            <p>Explore textbook information, original step-by-step mathematics solutions and exam preparation resources. StudyShelf helps learners find clear, practical material for their studies.</p>
             <form action="/" className="hsearch" role="search">
               <Icon name="search" size={20} />
-              <input name="q" placeholder="Search for a book, e.g. mathematics" aria-label="Search books" />
+              <input name="q" placeholder="Search books and study resources" aria-label="Search books" />
               <button>Search</button>
             </form>
             <div className="hbtns">
@@ -68,7 +73,7 @@ export default async function Home({ searchParams }) {
         </div>
       </section>
 
-      <section className="features" aria-label="Why Bookshelf">
+      <section className="features" aria-label="StudyShelf learning features">
         {FEATURES.map(([i, t, d]) => (
           <div key={t} className="ftile"><span className="ibox"><Icon name={i} size={22} /></span><div><strong>{t}</strong><p>{d}</p></div></div>
         ))}
@@ -122,6 +127,16 @@ export default async function Home({ searchParams }) {
             <div className="grid">{groups[n].slice(0, 6).map((b) => <BookCard key={b.id} b={b} />)}</div>
           </section>
         ))}
+
+        <section className="sec learning-guide" aria-labelledby="learning-guide-title">
+          <div className="sechead"><h2 id="learning-guide-title">How to use StudyShelf</h2></div>
+          <div className="guide-grid">
+            <article className="guide-card"><span className="guide-number">01</span><h3>Find a resource</h3><p>Browse the available categories or use search to find a book, subject or study topic.</p></article>
+            <article className="guide-card"><span className="guide-number">02</span><h3>Read and practise</h3><p>Open a resource page to review its description, available chapters and related learning material.</p></article>
+            <article className="guide-card"><span className="guide-number">03</span><h3>Keep learning</h3><p>Explore related articles and solutions to build understanding beyond a single exercise.</p></article>
+          </div>
+          <p className="guide-note">StudyShelf is an independent educational resource. Always check your school or examination board for the latest official syllabus and requirements.</p>
+        </section>
 
         <Ad />
         <section className="cta">

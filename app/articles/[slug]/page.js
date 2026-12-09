@@ -19,8 +19,8 @@ async function getArticle(slug) {
 export async function generateMetadata({ params }) {
   const a = await getArticle(params.slug);
   if (!a) return {};
-  const description = a.excerpt || a.body.replace(/[\\$#{}]/g, '').slice(0, 155);
-  return { title: a.title, description, alternates: { canonical: `/articles/${a.slug}` }, openGraph: { title: a.title, description, type: 'article' } };
+  const description = (a.excerpt || a.body.replace(/[#*_{}$\\]/g, ' ').replace(/\s+/g, ' ').trim()).slice(0, 155);
+  return { title: a.title, description, alternates: { canonical: `/articles/${a.slug}` }, openGraph: { title: a.title, description, type: 'article', url: `/articles/${a.slug}`, siteName: SITE_NAME }, twitter: { card: 'summary', title: a.title, description } };
 }
 
 const iconFor = (a) => (/math/i.test(`${a.category} ${a.title}`) ? 'calc' : a.kind === 'paper' ? 'paper' : 'file');
@@ -39,7 +39,8 @@ export default async function ArticlePage({ params }) {
   return (
     <>
       <ReadProgress />
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, datePublished: a.created_at, description: a.excerpt || undefined, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE_NAME } }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE }, { '@type': 'ListItem', position: 2, name: 'Articles', item: `${SITE}/articles` }, { '@type': 'ListItem', position: 3, name: a.title, item: url }] }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: a.title, datePublished: a.created_at, dateModified: a.updated_at || a.created_at, description: a.excerpt || undefined, mainEntityOfPage: url, publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE } }} />
       <header className="ahero noprint">
         <div className="awrap1">
           <p className="crumb2"><Link href="/">Home</Link> / <Link href="/articles">Articles</Link></p>
