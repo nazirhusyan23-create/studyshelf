@@ -208,3 +208,4 @@ a{color:inherit}
 .foot{background:#101a35}
 @media(max-width:860px){.hnav{display:flex;order:3;width:100%;margin:0;overflow-x:auto}.hnav a{white-space:nowrap}.head{gap:10px}.search{max-width:none;flex-basis:100%;order:4}.guide-grid{grid-template-columns:1fr}.hero2{padding-top:42px;padding-bottom:62px}}
 @media(max-width:520px){.h2text h1{font-size:2.15rem}.hsearch{gap:6px;padding-left:10px}.hsearch button{padding:10px 13px}.hstats{gap:8px 16px}.features{margin-top:-26px}.ftile{min-height:unset}.guide-card{padding:17px}}
+.editbar{background:#fff7e6;border:1px solid #f5d38a;border-radius:10px;padding:10px 14px;margin:0 0 16px}
