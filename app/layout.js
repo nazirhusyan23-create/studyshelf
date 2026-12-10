@@ -16,6 +16,16 @@ export const metadata = {
   title: { default: 'StudyShelf | Study Resources, Textbooks & Solved Exercises', template: '%s | StudyShelf' },
   description: 'Explore study resources, textbook information, original mathematics solutions and exam preparation guides for students. Read useful learning material on StudyShelf.',
   applicationName: 'StudyShelf',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml', sizes: 'any' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+  },
   category: 'education',
   alternates: { canonical: '/' },
   openGraph: { type: 'website', siteName: 'StudyShelf', title: 'StudyShelf | Study Resources, Textbooks & Solved Exercises', description: 'Study resources, textbook information, original solutions and exam preparation guides for students.', url: '/', locale: 'en_US' },
